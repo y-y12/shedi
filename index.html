@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="实时鼾声检测器 - 基于浏览器音频 API 的睡眠监测工具">
+  <meta name="theme-color" content="#0d1117">
+  <title>鼾声检测器 - Snore Detector</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-container">
+    <!-- 头部 -->
+    <header>
+      <h1>😴 鼾声检测器</h1>
+      <p class="subtitle">实时监测 · 震动唤醒 · 暗色护眼</p>
+    </header>
+
+    <!-- 控制按钮 -->
+    <section id="controls">
+      <button id="btn-start" class="btn btn-start" title="开始监听">
+        <span class="btn-icon">&#9654;</span> 开始监听
+      </button>
+      <button id="btn-stop" class="btn btn-stop" disabled title="停止监听">
+        <span class="btn-icon">&#9632;</span> 停止
+      </button>
+      <div id="status-indicator" class="status-idle">
+        <span class="status-dot"></span>
+        <span id="status-text">就绪</span>
+      </div>
+    </section>
+
+    <!-- 设置面板 -->
+    <section id="settings">
+      <div class="setting-row">
+        <label for="sensitivity">
+          灵敏度: <span id="sensitivity-value">0.50</span>
+        </label>
+        <input type="range" id="sensitivity" min="0.10" max="0.90" step="0.01" value="0.50">
+        <span class="setting-hint">越高越容易触发检测</span>
+      </div>
+      <div class="setting-row">
+        <label for="min-volume">
+          最低音量: <span id="min-volume-value">0.05</span>
+        </label>
+        <input type="range" id="min-volume" min="0.01" max="0.30" step="0.01" value="0.05">
+        <span class="setting-hint">低于此音量的声音将被忽略</span>
+      </div>
+    </section>
+
+    <!-- 频谱可视化 -->
+    <section id="visualization">
+      <h2>频谱可视化</h2>
+      <canvas id="spectrum-canvas" width="640" height="200"></canvas>
+      <div class="freq-labels">
+        <span>0 Hz</span>
+        <span class="snore-label">20 - 300 Hz (鼾声频段)</span>
+        <span>22 kHz</span>
+      </div>
+    </section>
+
+    <!-- 鼾声状态 -->
+    <section id="snore-status">
+      <div id="snore-indicator" class="snore-inactive">未开始检测</div>
+      <div id="snore-stats">
+        <div class="stat">
+          <span class="stat-label">检测次数</span>
+          <span id="snore-count" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">最近检测</span>
+          <span id="last-snore-time" class="stat-value">--</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 事件日志 -->
+    <section id="log-section">
+      <h2>事件日志</h2>
+      <div id="snore-log">
+        <div class="log-placeholder">等待开始监听...</div>
+      </div>
+    </section>
+
+    <!-- 兼容性警告 -->
+    <section id="compat-warning" class="hidden">
+      <h2>&#9888; 兼容性问题</h2>
+      <p>当前浏览器环境存在以下问题，部分功能可能不可用：</p>
+      <ul id="compat-details"></ul>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+      <p>需要 HTTPS 或 localhost 环境 · 建议使用 Chrome Android 获得完整体验（含震动）</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
